@@ -1,242 +1,169 @@
-# Chapter 3
+### 12. As a patient
 
-## Requirements
+**I want to** maintain a personal medical history log
 
-### 3.1 Functional Requirements
-
-### 1. As a Patient
-
-**I want to** register for a new account on **MediConnect**
-
-**So that** I can start booking appointments and managing my health records.
+**so that** I can share past conditions with any doctor I consult in the future.
 
 #### Confirmation
 
-- The user provides:
-  - Username
-  - Full Name
-  - Email Address
-  - Phone Number
-  - Password
-  - Confirm Password
-- The email address must be unique.
-- The password must satisfy the minimum security requirements.
-- After successful registration:
-  - A patient account is created.
-  - The user is redirected to the Login page.
-- The patient can log in immediately without administrator approval.
+- The medical history page shows a chronological list of conditions the patient has recorded.
+- Each entry captures a condition name, the date of diagnosis, and free-text notes.
+- The patient can add new entries or delete existing ones at any time.
+- Only the owner sees their history; no doctor or other patient can access it.
 
 ---
 
-### 2. As a Doctor
+### 13. As a patient
 
-**I want to** register for a doctor account
+**I want to** leave a rating and comment for a doctor after a completed consultation
 
-**So that** I can begin providing consultations after administrator verification.
+**so that** I can share my experience and help other patients decide.
 
 #### Confirmation
 
-- The doctor completes the registration form.
-- Selects the **Doctor** role.
-- The account remains **Pending** until approved by an administrator.
-- The system displays a pending approval message.
-- Login is restricted until approval.
+- The review form is only accessible after the patient has at least one completed appointment with the given doctor.
+- The form accepts a rating from one to five stars and an optional written comment.
+- Each patient can leave exactly one review per doctor; submitting again updates the same review rather than creating a duplicate.
+- The submitted review contributes immediately to the doctor's public average rating.
 
 ---
 
-### 3. As a Registered User
+### 14. As a doctor
 
-**I want to** log in and log out securely
+**I want to** manage my professional profile and weekly availability
 
-**So that** only I can access my dashboard and personal records.
-
-#### Confirmation
-
-- Enter username and password.
-- Invalid credentials display a generic error message.
-- Successful login redirects the user to the correct dashboard.
-- Logout immediately ends the current session.
-
-
-### 4. As a Registered User
-
-**I want to** reset my forgotten password via email
-
-**So that** I can recover access without needing to contact an administrator.
+**so that** patients see accurate information before booking.
 
 #### Confirmation
 
-- The user enters the email address associated with the account on the **Forgot Password** page.
-- If the email matches a registered account, the system sends a one-time password reset link to the user's email.
-- Clicking the reset link opens a page where the user can create a new password.
-- The new password must meet the same security requirements as during registration.
-- After successfully resetting the password, the user can log in using the new password.
-- Password reset links automatically expire after a short period for security purposes.
+- The doctor can update department, specialization, qualification, years of experience, consultation fee, and biography from the profile page.
+- An **"Available"** toggle lets the doctor become temporarily invisible in the public directory without deleting the account.
+- The availability page lets the doctor add or remove recurring weekly slots, each defined by a weekday, start time, and end time.
+- Attempting to add a slot whose end time is not after its start time is rejected with a validation message.
+- Attempting to add a slot identical to an existing one produces a friendly **"slot already exists"** message.
 
 ---
 
-### 5. As a Registered User
+### 15. As a doctor
 
-**I want to** update my profile information and change my password from inside the system
+**I want to** review and act on the appointment requests I receive
 
-**So that** I can keep my details current without having to re-register.
+**so that** I can manage my consultation queue.
 
 #### Confirmation
 
-- The profile page displays the user's:
-  - First Name
-  - Last Name
-  - Email Address
-  - Phone Number
-  - Profile Picture
-- The user can edit and save any of the above information.
-- The password change form requires:
-  - Current Password
-  - New Password
-  - Confirm New Password
-- If the current password is incorrect or the new passwords do not match, the update is rejected.
-- Patients can additionally update:
-  - Age
-  - Gender
-  - Blood Group
-- Doctors can additionally update:
-  - Department
-  - Specialization
-  - Qualification
-  - Years of Experience
-  - Consultation Fee
-  - Biography
+- The appointments management page lists every appointment addressed to the doctor, filterable by status.
+- Pending appointments offer **"Approve"** and **"Reject"** actions.
+- Approved appointments offer a **"Mark Complete"** action.
+- Completed appointments offer a **"Write Prescription"** action if none has been written yet.
+- Every action dispatches a notification to the patient describing the outcome.
 
 ---
 
-### 6. As a Patient
+### 16. As a doctor
 
-**I want to** search for a doctor by name, specialization, or department
+**I want to** write a prescription for a completed consultation
 
-**So that** I can find a professional suited to my needs.
+**so that** my patient has a digital record to follow.
 
 #### Confirmation
 
-- The doctor directory displays all approved and currently available doctors.
-- Users can search doctors by:
-  - Doctor Name
-  - Specialization
-- Users can filter doctors using the Department dropdown.
-- Only doctors who are both:
-  - Approved by the administrator
-  - Marked as available
-  are shown in the search results.
-- If no doctor matches the search criteria, the system displays a friendly **"No Results Found"** message.
+- The prescription form becomes available only after the appointment has been marked completed.
+- The form accepts a diagnosis, a list of medicines (one per line), optional advice, and an optional follow-up date.
+- Each completed appointment can carry exactly one prescription.
+- Submitting the form saves the prescription and sends a notification to the patient with a direct link to it.
 
 ---
 
-### 7. As a Patient
+### 17. As a doctor
 
-**I want to** view a doctor's complete public profile
+**I want to** see the reviews left by my patients
 
-**So that** I can make an informed choice before booking an appointment.
+**so that** I understand how my consultations are being received.
 
 #### Confirmation
 
-- The doctor's profile displays:
-  - Full Name
-  - Department
-  - Specialization
-  - Qualification
-  - Years of Experience
-  - Consultation Fee
-  - Biography
-- The doctor's weekly availability schedule is shown with start and end times for each day.
-- The profile displays:
-  - Average Rating (Out of 5)
-  - Total Number of Reviews
-- The ten most recent patient reviews are displayed.
-- Logged-in patients can click the **Book Appointment** button.
-- Visitors who are not logged in are prompted to log in before booking.
+- The reviews page shows every review written about the doctor, newest first.
+- Each entry displays the patient's name, star rating, comment, and submission date.
+- The current average rating and total review count are shown above the list.
+- Reviews are read-only from the doctor's side; no reply or edit action is available in this release.
 
 ---
 
-### 8. As a Patient
+### 18. As an administrator
 
-**I want to** book an appointment with a selected doctor
+**I want to** review pending doctor registrations and approve or reject each one
 
-**So that** I can secure a consultation slot.
+**so that** only verified professionals gain access to the platform.
 
 #### Confirmation
 
-- The appointment booking form requires:
-  - Preferred Date
-  - Preferred Time
-  - Reason for Visit / Symptoms
-- The system does not allow appointments to be booked for past dates.
-- After submission:
-  - The appointment is created with the **Pending** status.
-  - The selected doctor receives an instant notification.
-- The patient is redirected to the **My Appointments** page where the new appointment is listed.
+- The doctor management page lists every doctor account, with filters for **"Pending"** and **"Approved"** states.
+- Approving an account changes its status to approved and sends a confirmation notification to the doctor.
+- The doctor cannot log in until this approval has taken place.
+- Rejecting a pending account removes it from the system.
+- Every state-changing action prompts for confirmation before it is finalized.
 
 ---
 
-### 9. As a Patient
+### 19. As an administrator
 
-**I want to** review all my past and upcoming appointments in one place
+**I want to** manage the catalog of medical departments
 
-**So that** I can keep track of my medical activities.
+**so that** doctors can be categorized correctly and patients can filter their searches.
 
 #### Confirmation
 
-- The appointments page lists all appointments created by the patient.
-- Appointments are sorted from newest to oldest.
-- Each appointment displays:
-  - Doctor Name
-  - Appointment Date
-  - Appointment Time
-  - Reason for Visit
-  - Current Status
-- Appointment status is represented using colored badges for easy identification.
-- Completed appointments include a link to view the associated prescription, if available.
+- The department page lists every department with its name, description, and icon reference.
+- The administrator can add a new department, edit an existing one, or delete one.
+- Deleting a department does not remove the doctors previously assigned to it; those doctors simply become unassigned and can be edited to pick a new department.
+- Department names must be unique across the catalog.
 
 ---
 
-### 10. As a Patient
+### 20. As an administrator
 
-**I want to** cancel an appointment that has not yet taken place
+**I want to** view a summary dashboard of the whole platform
 
-**So that** I can free up the slot when my plans change.
+**so that** I can monitor overall system health and activity at a glance.
 
 #### Confirmation
 
-- Appointments can only be cancelled when their status is:
-  - Pending
-  - Approved
-- Before cancellation, the system asks for confirmation.
-- Once cancelled:
-  - The appointment status changes to **Cancelled**.
-  - The doctor receives a cancellation notification.
-- Completed, Rejected, or already Cancelled appointments cannot be cancelled again.
+- The dashboard shows the total number of users, approved doctors, pending doctors, patients, departments, and appointments.
+- Appointment counts are further split by status.
+- The five most recently created appointments and the five most recent feedback messages appear beneath the summary numbers.
+- A dedicated reports page breaks the same data down by department and by appointment status.
 
 ---
 
-### 11. As a Patient
+### 21. As a visitor
 
-**I want to** view and download my prescriptions
+**I want to** send a message through a public contact form
 
-**So that** I have a permanent digital record of my treatment.
+**so that** I can ask a question or share feedback without registering.
 
 #### Confirmation
 
-- The prescriptions page lists every prescription associated with the patient's completed appointments.
-- Each prescription displays:
-  - Doctor Name
-  - Appointment Date
-  - Diagnosis Summary
-- Opening a prescription shows:
-  - Full Diagnosis
-  - Prescribed Medicines
-  - Doctor's Advice
-  - Follow-up Date (if available)
-- A **Print Prescription** button generates a printer-friendly version.
-- Prescription access is restricted to:
-  - The Patient
-  - The Issuing Doctor
-  - Administrators
+- The contact form is accessible to anyone, whether logged in or not.
+- The visitor supplies a name, email, subject, and message body.
+- Successful submission produces a confirmation message on the same page.
+- Logged-in visitors see their name and email pre-filled in the form for convenience.
+- Every submission is stored and appears in the administrator's feedback inbox.
 
+---
+
+### 22. As a logged-in user
+
+**I want to** see dashboard notifications for events that concern me
+
+**so that** I never miss an important status change.
+
+#### Confirmation
+
+- A bell icon in the top navigation bar shows a numeric badge with the count of unread notifications.
+- Clicking the bell reveals the five most recent notifications with links to the relevant page.
+- A dedicated **"Notifications"** page lists the full history and marks every entry as read on view.
+- Notifications are role-specific:
+  - Doctors receive booking, cancellation, and approval events.
+  - Patients receive status-change and prescription events.
+  - Administrators do not receive notifications.

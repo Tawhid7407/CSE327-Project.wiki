@@ -21,13 +21,13 @@ SADMAN SAMI - 2231223642
 
 # Revision History
 
-| Revision | Date | Author(s) | Description |
-|:--------:|:----------:|------------------|-------------|
-| 1.0 | 1.07.2026 | Towhidul Islam | |
-| 2.0 | 2.07.2026 | Subaita Maryam | |
-| 3.0 | 3.07.2026 | Md. Al-Amin | |
-| 4.0 | 4.07.2026 | Atika Sharmin | |
-| 5.0 | 5.07.2026 | SADMAN SAMI | |
+| Revision | Date | Author(s) | 
+|:--------:|:----------:|------------------|
+| 1.0 | 1.07.2026 | Towhidul Islam | 
+| 2.0 | 2.07.2026 | Subaita Maryam | 
+| 3.0 | 3.07.2026 | Md. Al-Amin | 
+| 4.0 | 4.07.2026 | Atika Sharmin | 
+| 5.0 | 5.07.2026 | SADMAN SAMI | 
 
 # Chapter 3
 

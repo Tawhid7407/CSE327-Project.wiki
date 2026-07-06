@@ -1,3 +1,176 @@
+# Chapter 3
+
+## Requirements
+
+### 3.1 Functional Requirements
+
+### 1. As a patient
+
+**I want to** register for a new account on MediConnect
+
+**so that** I can start booking appointments and managing my health records.
+
+#### Confirmation
+
+- The user provides a username, full name, email address, phone number, and a password to be confirmed twice.
+- The email address must not already be in use by another account.
+- The password must meet the minimum strength rules set by the framework.
+- Upon successful submission, a patient account and its associated profile are created and the user is directed to the login page.
+- The user can log in immediately without any approval step.
+
+---
+
+### 2. As a doctor
+
+**I want to** register for a doctor account
+
+**so that** I can begin providing consultations after verification.
+
+#### Confirmation
+
+- The doctor completes the same registration form as a patient but selects the **"Doctor"** role.
+- Upon submission, a doctor profile is created but remains in an unapproved state.
+- An informational message notifies the doctor that the account is pending administrator approval.
+- Any login attempt made before approval is refused with a clear message explaining the reason.
+
+---
+
+### 3. As a registered user
+
+**I want to** log in and log out securely
+
+**so that** only I can access my dashboard and personal records.
+
+#### Confirmation
+
+- The user enters a username and password on the login page.
+- Incorrect credentials produce a clear, non-specific error message that does not reveal which field was wrong.
+- On successful login, the user is automatically redirected to the dashboard corresponding to their role.
+- The logout action ends the current session immediately and returns the user to the public homepage.
+
+---
+
+### 4. As a registered user
+
+**I want to** reset my forgotten password via email
+
+**so that** I can recover access without needing to contact an administrator.
+
+#### Confirmation
+
+- The user enters the email address associated with the account on the **"Forgot Password"** page.
+- If the address matches a registered account, an email containing a one-time reset link is dispatched.
+- Following the reset link opens a form for choosing a new password, subject to the same strength rules as registration.
+- Once the new password is set, the user can log in normally with it.
+- Reset links expire after a short interval to limit exposure.
+
+---
+
+### 5. As a registered user
+
+**I want to** update my profile information and change my password from inside the system
+
+**so that** I can keep my details current without having to re-register.
+
+#### Confirmation
+
+- The profile page shows the user's current first name, last name, email, phone number, and profile picture.
+- Any of these fields can be edited and saved.
+- The password-change form asks for the current password and the new password twice; a mismatch or wrong current password blocks the change.
+- Patients and doctors can, in addition, edit their role-specific fields (age, gender, and blood group for patients; department, specialization, qualification, experience, fee, and biography for doctors).
+
+---
+
+### 6. As a patient
+
+**I want to** search for a doctor by name, specialization, or department
+
+**so that** I can find a professional suited to my need.
+
+#### Confirmation
+
+- The public doctor directory displays a card for every approved and currently available doctor.
+- A search input filters cards by matching the query against doctor name and specialization text.
+- A department dropdown filters cards to a single specialization category.
+- Only doctors who are both administrator-approved and marked available by themselves appear in the results.
+- An empty search state displays a friendly **"no results"** message rather than a blank page.
+
+---
+
+### 7. As a patient
+
+**I want to** view a doctor's complete public profile
+
+**so that** I can make an informed choice before booking.
+
+#### Confirmation
+
+- The profile page displays the doctor's name, department, specialization, qualification, years of experience, consultation fee, and biography.
+- The doctor's weekly availability schedule is shown as a day-by-day breakdown of start and end times.
+- The average patient rating (out of five stars) and the total number of reviews are displayed prominently.
+- The ten most recent patient reviews are listed below the profile.
+- Logged-in patients see a **"Book Appointment"** button; unauthenticated visitors are prompted to log in first.
+
+---
+
+### 8. As a patient
+
+**I want to** book an appointment with a selected doctor
+
+**so that** I can secure a consultation slot.
+
+#### Confirmation
+
+- The booking form asks for a preferred date, a preferred time, and a short description of the reason or symptoms.
+- Dates in the past are rejected during form validation.
+- A submitted booking is stored with the status **"Pending"** and the doctor receives an immediate dashboard notification.
+- The patient is taken to their appointments list and sees the new request there.
+
+---
+
+### 9. As a patient
+
+**I want to** review all my past and upcoming appointments in one place
+
+**so that** I can keep track of my medical activity.
+
+#### Confirmation
+
+- The appointments list shows every appointment the patient has ever created, sorted by most recent first.
+- Each row displays the doctor's name, date, time, reason, and current status.
+- A colored badge distinguishes each status at a glance.
+- Rows for completed appointments carry a link to the associated prescription, when one exists.
+
+---
+
+### 10. As a patient
+
+**I want to** cancel an appointment that has not yet taken place
+
+**so that** I can free up the slot when my plans change.
+
+#### Confirmation
+
+- The cancel option is offered only when the appointment status is **"Pending"** or **"Approved"**.
+- A confirmation prompt appears before the cancellation is finalized.
+- Cancelling changes the status to **"Cancelled"** and dispatches a notification to the doctor.
+- An appointment that has already been completed, rejected, or cancelled cannot be cancelled again.
+
+---
+
+### 11. As a patient
+
+**I want to** view and download the prescriptions issued to me
+
+**so that** I have a permanent digital record of my treatment.
+
+#### Confirmation
+
+- The prescriptions page lists every prescription associated with the patient's completed appointments.
+- Each entry shows the issuing doctor, the appointment date, and a short diagnosis summary.
+- Opening a prescription reveals the full diagnosis, prescribed medicines, additional advice, and follow-up date.
+- A print button produces a clean paper-friendly copy of the prescription.
+- No other patient can access this prescription; access is strictly limited to the associated patient, the issuing doctor, and administrators.
 ### 12. As a patient
 
 **I want to** maintain a personal medical history log

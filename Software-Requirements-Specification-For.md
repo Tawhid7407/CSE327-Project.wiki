@@ -1,5 +1,5 @@
-#Software Requirements Specification For
-# Covid-19 Help Service Application
+# MediConnect-Doctor Appointment System
+
 
 ---
 

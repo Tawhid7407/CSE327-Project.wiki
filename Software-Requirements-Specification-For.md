@@ -373,6 +373,72 @@ SADMAN SAMI - 2231223642
   - Patients receive status-change and prescription events.
   - Administrators do not receive notifications.
 
+## 3.2 Non Functional Requirements
+
+### Performance Requirements
+
+- Any page must render within three seconds under normal network conditions.
+- The system must sustain at least fifty simultaneous logged-in users on a single application server without noticeable degradation.
+- Database queries on pages listing multiple items (doctor directory, appointment lists, notifications) must be optimized to avoid one-query-per-row patterns.
+
+---
+
+### Security Requirements
+
+- All passwords must be stored as one-way hashes using the framework's default hashing algorithm; plaintext storage is not permitted.
+- Every form submission must be protected against Cross-Site Request Forgery through the framework's CSRF token mechanism.
+- Access to role-specific dashboards and actions must be enforced on the server side; hiding a button in the interface is not sufficient.
+- A patient must not be able to view another patient's prescriptions or medical history under any circumstance.
+- A doctor must not be able to see appointments addressed to another doctor.
+- Session cookies must be marked HTTP-only to prevent access from client-side scripts.
+
+---
+
+### Usability Requirements
+
+- The interface must be operable on screens as small as three hundred and twenty pixels wide.
+- Every form must display specific, understandable error messages next to the offending field.
+- Every destructive action must ask for confirmation before it is finalized.
+- The color palette and iconography must remain consistent across all pages of the application.
+
+---
+
+### Reliability Requirements
+
+- The application must not lose any data submitted through a valid form during normal operation.
+- Server errors must be logged in a way that allows a developer to diagnose the cause without exposing internal details to the end user.
+- A restart of the application server must not require any manual data reconstruction.
+
+---
+
+### Maintainability Requirements
+
+- The codebase must be organized into small, single-purpose Django applications, each responsible for one feature area.
+- Business rules that are checked in more than one place must be extracted into a reusable helper or model method.
+- Adding a new field to a model must not require touching more than the model, its form, and one or two templates.
+
+---
+
+### Portability Requirements
+
+- The project must run on Windows, macOS, and Linux without any operating-system-specific modification.
+- Switching from SQLite to PostgreSQL must require only a configuration change, not any code change.
+
+---
+
+### Error Handling Requirements
+
+- Unexpected exceptions must not leak stack traces to the end user in production mode.
+- Client-side validation failures must be echoed as friendly messages that describe how to correct the input.
+- Attempts to access a non-existent record must produce a clean *"Not Found"* page rather than a raw error.
+
+---
+
+### Safety Requirements
+
+- The application must not encourage any medical decision that would normally require an in-person consultation, and must display an appropriate disclaimer on relevant pages.
+- Prescription data must be preserved in an unaltered form once written; edits or deletions of an issued prescription are not permitted in the current release.
+
 
 
 # Appendix A

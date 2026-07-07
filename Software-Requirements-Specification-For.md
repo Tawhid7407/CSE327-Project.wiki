@@ -9,7 +9,6 @@ Towhidul Islam - 2212172042
 Subaita Maryam  - 2222743642  
 Md. Al-Amin  - 2131585642  
 Atika Sharmin - 2412562642
-
 SADMAN SAMI - 2231223642
 
 <br><br>
@@ -29,6 +28,106 @@ SADMAN SAMI - 2231223642
 | 3.0 | 3.07.2026 | Md. Al-Amin | 
 | 4.0 | 4.07.2026 | Atika Sharmin | 
 | 5.0 | 5.07.2026 | SADMAN SAMI | 
+
+# Chapter 1
+
+## Introduction
+
+Access to timely medical consultation has become one of the most critical challenges in modern healthcare, particularly in densely populated countries such as Bangladesh, where hospital queues, limited appointment slots, and fragmented patient records often delay proper treatment. Traditional appointment booking—done through phone calls, walk-ins, or paper registers—wastes valuable time for both patients and physicians and offers no unified place for individuals to keep track of their consultations, prescriptions, and medical history.
+
+A dependable digital platform that connects patients directly with verified doctors, records every interaction, and preserves it in a structured way can substantially improve the healthcare experience and reduce the operational burden on clinics.
+
+## 1.1 Purpose
+
+The purpose of this project is to build **MediConnect**, a web-based Doctor Appointment System that allows patients to discover certified doctors by specialization, view weekly availability, book consultation slots, receive digital prescriptions after their visits, and maintain a personal record of past appointments and medical conditions.
+
+The platform also gives doctors a workspace to publish their profile, define weekly availability, review booking requests, approve or reject appointments, and issue prescriptions after completed consultations.
+
+Administrators are responsible for verifying newly registered doctors, managing medical departments, moderating public feedback, and monitoring overall system statistics. Together, patients, doctors, and administrators form a unified workflow centered around appointments.
+
+## 1.2 Intended Audience
+
+- Developers
+- Project Testers
+- Project Supervisor and Evaluators
+- Marketing and Deployment Team
+
+## 1.3 Intended Use
+
+### Developers
+
+Developers use this document to understand the complete feature scope of MediConnect before implementation. It explains the system modules, user roles, functional requirements, and expected behavior. It also serves as a reference during future maintenance and feature updates.
+
+### Project Testers
+
+Testers use this specification to prepare functional and non-functional test cases. Each requirement can be converted into positive and negative testing scenarios, including validation of security, browser compatibility, and system performance.
+
+### Project Supervisor and Evaluators
+
+The supervisor and evaluation committee use this document as the primary reference for assessing whether the completed software satisfies its declared scope, functionality, and engineering quality.
+
+### Marketing and Deployment Team
+
+The marketing and deployment team uses this document to prepare product descriptions, demonstrations, feature lists, and deployment materials while ensuring that all published information accurately reflects the implemented system.
+
+## 1.4 Product Scope
+
+MediConnect is a browser-based Doctor Appointment System developed from scratch. It is responsive across desktop, tablet, and mobile devices and provides dedicated dashboards for patients, doctors, and administrators.
+
+### Benefits of the Application
+
+#### Patient Features
+
+- Search doctors by name, specialization, or department.
+- View doctor profiles, qualifications, consultation fees, ratings, and availability.
+- Book appointments by selecting a preferred date and time.
+- Track appointment status and cancel appointments before completion.
+- View and print digital prescriptions.
+- Maintain a personal medical history.
+- Rate and review doctors after completed consultations.
+
+#### Doctor Features
+
+- Publish professional profiles.
+- Manage weekly availability.
+- Approve, reject, or complete appointments.
+- Create and store digital prescriptions.
+- Temporarily mark themselves unavailable.
+
+#### Administrator Features
+
+- Verify doctor registrations.
+- Manage medical departments.
+- Monitor system statistics through an administrative dashboard.
+
+#### General Features
+
+- Visitors can submit feedback using a contact form.
+- Logged-in users receive dashboard notifications.
+
+### Objectives
+
+- Provide a reliable digital platform connecting patients with verified doctors.
+- Reduce appointment booking time and effort.
+- Maintain searchable medical records.
+- Enable effective administrative oversight.
+
+### Goals
+
+- Eliminate physical queues for appointments.
+- Ensure every listed doctor is verified.
+- Provide a consistent experience across all devices.
+- Build a scalable platform that supports future features such as online payment, video consultation, and mobile applications.
+
+## 1.5 Risk Definition
+
+- Poor internet connectivity may interrupt user sessions.
+- Malicious users may submit spam or invalid appointment requests.
+- Heavy traffic may reduce server performance.
+- Unauthorized doctors may attempt to bypass the approval process.
+- Patients may expose personal medical information by sharing login credentials.
+- Third-party libraries such as Django, Bootstrap, or Pillow may require urgent security updates.
+
 
 # Chapter 3
 

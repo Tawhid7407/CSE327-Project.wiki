@@ -129,6 +129,139 @@ MediConnect is a browser-based Doctor Appointment System developed from scratch.
 - Third-party libraries such as Django, Bootstrap, or Pillow may require urgent security updates.
 
 
+Chapter 2: Overall Description
+
+MediConnect is a completely new, standalone web application built to provide a common platform for three types of users: Patients, Doctors, and Administrators. It is not a rebuild or fork of any existing system.
+
+The application is designed to be responsive across modern web browsers and does not require any additional software installation. All persistent data—including user profiles, appointments, prescriptions, medical histories, reviews, and notifications—is stored in the application's database and managed through Django's request-response cycle.
+
+This chapter provides an overview of the system, its users, operating environment, constraints, and assumptions.
+
+2.1 User Classes and Characteristics
+
+MediConnect defines three user roles. Every registered account belongs to exactly one role, and each role has different permissions and features.
+
+Patient
+
+A patient is an individual seeking medical consultation for themselves or another person.
+
+Features
+Register through the public sign-up form
+Immediate access after registration
+Search for doctors
+Book appointments
+View prescriptions
+Maintain medical history
+Submit doctor reviews
+Doctor
+
+A doctor is a licensed medical professional who provides consultation services.
+
+Features
+Register through the public sign-up form
+Account remains inactive until administrator approval
+Manage consultation schedule
+Approve or reject appointment requests
+Write prescriptions
+Update profile, qualifications, and consultation fee
+View patient reviews
+Administrator
+
+Administrators manage and supervise the entire platform.
+
+Features
+Cannot register publicly
+Created only through Django Superuser or another administrator
+Approve doctor registrations
+Manage medical departments
+Moderate feedback
+Monitor system activities through the dashboard
+2.2 User Needs
+Patient Needs
+
+Patients require a simple and convenient way to find suitable healthcare professionals.
+
+Patients need to:
+
+Search doctors by specialization
+Check doctor availability
+View doctor profiles
+Read patient reviews
+Book appointments
+Access prescriptions anytime
+Leave reviews after consultations
+Maintain personal medical history
+Doctor Needs
+
+Doctors require efficient tools to manage consultations.
+
+Doctors need to:
+
+Review appointment requests
+Approve or reject bookings
+Publish qualifications
+Manage weekly schedules
+Update consultation fees
+Record diagnoses
+Write prescriptions
+Provide medical advice
+Set follow-up dates
+View patient reviews
+Administrator Needs
+
+Administrators require complete oversight of the platform.
+
+Administrators need to:
+
+Review doctor registration requests
+Approve or reject doctor accounts
+Manage departments and specializations
+Moderate public feedback
+Monitor overall system activity
+View administrative dashboard statistics
+2.3 Operating Environment
+Component	Description
+Client Operating System	Windows 10+, macOS, Linux, Android, iOS
+Supported Browsers	Google Chrome, Mozilla Firefox, Microsoft Edge, Safari (latest two versions)
+Server Language	Python 3.10 or newer
+Web Framework	Django 4.2 (LTS)
+Database	SQLite (Development), PostgreSQL (Production)
+Frontend Technologies	HTML5, CSS3, JavaScript, Bootstrap 5
+Web Server	Django Development Server (Local), Gunicorn + Nginx (Production)
+2.4 Constraints
+
+The system must satisfy the following constraints:
+
+Developed using Python and the Django Framework
+Follow the Model–View–Template (MVT) architecture
+Responsive on desktop, tablet, and mobile devices
+Completed within the CSE327 Software Engineering course timeline
+Passwords stored only using Django's secure password hashing mechanism
+Plaintext password storage is prohibited
+Deleted accounts, appointments, or departments cannot be restored through an undo feature
+No integration with:
+Payment gateways
+Video conferencing services
+SMS gateways
+Artificial Intelligence services
+2.5 Assumptions
+
+The system is designed under the following assumptions:
+
+Users can read and understand English at a functional level.
+Users have access to an internet-connected smartphone, tablet, laptop, or desktop computer.
+Doctors registering on the platform possess valid medical qualifications.
+Administrator approval assumes that offline verification of doctor credentials has already been completed.
+Patients provide accurate consultation information and medical histories.
+The hosting server maintains a stable internet connection with sufficient bandwidth to support concurrent users.
+
+
+
+
+
+
+
+
 # Chapter 3
 
 ## Requirements

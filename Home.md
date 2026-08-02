@@ -3,9 +3,4 @@
 </p>
 Welcome to the CSE327-Project
 
-<p align="center">
-  <img src="https://github.com/Tawhid7407/CSE327-Project/blob/main/Images/01-home.png" width="100%">
-</p>
-
-
 

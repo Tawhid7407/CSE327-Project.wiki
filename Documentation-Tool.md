@@ -1,32 +1,65 @@
-# Documentation Tool
+## Source Code Documentation Example
 
-## Documentation Tool: Sphinx
-
-### Installation Process
-
-Follow the steps shown in the YouTube video below:
-
-[Installation](ADD_INSTALLATION_VIDEO_LINK_HERE)
-
-### Using Sphinx
-
-Follow the steps shown in the YouTube video below to learn how to generate documentation from Python source code using the **Sphinx** documentation tool:
-
-[Using Sphinx](ADD_USING_SPHINX_VIDEO_LINK_HERE)
-
-### Source Code Documentation Example
-
-#### Source Code
+Example from `notifications/utils.py` in MediConnect, documented using a reST-style docstring:
 
 ```python
+def create_notification(user, message, link=''):
+    """
+    Create and store a dashboard notification for a user.
 
-<img width="1486" height="481" alt="vsli" src="https://github.com/user-attachments/assets/13e03255-81c7-4287-b767-49c7647f4974" />
+    :param user: The User instance who will receive the notification.
+    :param message: Short text describing the notification event.
+    :param link: Optional URL the notification should redirect to when clicked.
+    :return: The created Notification instance.
+    """
+    return Notification.objects.create(
+        user=user,
+        message=message,
+        link=link
+    )
+```
 
+Sphinx would render this as:
 
+```text
+notifications.utils.create_notification(user, message, link='')
+```
 
-### HTML Documentation
+### Parameters
 
-The following HTML documentation was generated using Sphinx:
+- **user** – The User instance who will receive the notification.
+- **message** – Short text describing the notification event.
+- **link** – Optional URL the notification should redirect to when clicked.
 
-<img width="1362" height="805" alt="documentation " src="https://github.com/user-attachments/assets/65962dd3-7ef3-48e0-8772-d81d2f36194d" />
+### Returns
 
+- The created Notification instance.
+
+---
+
+## Example Output
+
+### Source Code (`notifications/utils.py`)
+
+![Source Code](https://raw.githubusercontent.com/Tawhid7407/CSE327-Project/main/source%20code.png)
+
+### Generated HTML Documentation
+
+![HTML Documentation](https://raw.githubusercontent.com/Tawhid7407/CSE327-Project/main/HTML%20Documentations.png)
+
+---
+
+## Pros and Cons of Sphinx
+
+### Pros
+
+- Built specifically for Python — integrates naturally with Django's codebase and conventions.
+- **autodoc** keeps documentation in sync with the actual source code (no manual duplication).
+- Generates professional, cross-referenced, searchable documentation.
+- Large ecosystem of themes and extensions (used by Django, Flask, NumPy, etc.).
+
+### Cons
+
+- Requires learning **reStructuredText (reST)** syntax for advanced formatting.
+- Initial setup (`conf.py`, folder structure) has a steeper learning curve than simple comment-based tools.
+- Not useful for non-Python parts of the project (e.g., templates, JS) — those still need manual documentation.

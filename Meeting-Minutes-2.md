@@ -48,10 +48,10 @@
 
 | Action | Allocated Team Member(s) | Deadline |
 |---|---|---|
-| Write unit tests for Accounts / User functionality | [AA] | [14-AUG-2026] |
-| Write unit tests for Doctor functionality | [AS] | [14-AUG-2026] |
-| Write unit tests for Appointment functionality | [SM] | [14-AUG-2026] |
-| Write unit tests for Notifications / Feedback / Reports / Departments | [TI] | [14-AUG-2026] |
+| Write unit tests for Accounts / User functionality | [AA] | [18-AUG-2026] |
+| Write unit tests for Doctor functionality | [AS] | [18-AUG-2026] |
+| Write unit tests for Appointment functionality | [SM] | [18-AUG-2026] |
+| Write unit tests for Notifications / Feedback / Reports / Departments | [TI] | [18-AUG-2026] |
 ---
 
 ## Next Steps

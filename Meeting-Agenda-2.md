@@ -2,7 +2,7 @@
 
 ## 📅 Date/Location
 
-[16-AUG-2026] — Google Meet (Online)
+[14-AUG-2026] — Google Meet (Online)
 
 ---
 

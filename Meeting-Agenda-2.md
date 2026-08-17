@@ -46,11 +46,11 @@ The team will use Python's built-in `unittest` framework for testing individual 
 
 | Task / Feature Area | Allocated Team Member(s) | Deadline |
 |---|---|---|
-| Accounts / User-related functionality | [AA] | [14-AUG-2026] |
-| Doctor-related functionality | [AS] | [14-AUG-2026] |
-| Appointment-related functionality | [SM] | [14-AUG-2026] |
-| Medical History / Reviews | [SS] | [14-AUG-2026] |
-| Notifications / Feedback / Reports / Departments | [TI] | [14-AUG-2026] |
+| Accounts / User-related functionality | [AA] | [18-AUG-2026] |
+| Doctor-related functionality | [AS] | [18-AUG-2026] |
+| Appointment-related functionality | [SM] | [18-AUG-2026] |
+| Medical History / Reviews | [SS] | [18-AUG-2026] |
+| Notifications / Feedback / Reports / Departments | [TI] | [18-AUG-2026] |
 
 ---
 
